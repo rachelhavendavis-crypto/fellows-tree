@@ -196,17 +196,26 @@
   /* ── Grid layout ── */
   #page-body { padding: 32px 36px; max-width: 1440px; margin: 0 auto; }
 
-  .era-section { margin-bottom: 48px; }
+  .era-section { margin-bottom: 56px; }
   .era-heading {
     font-family: 'Nunito Sans', system-ui, sans-serif;
-    font-size: 0.72rem;
+    font-size: 1.65rem;
+    font-weight: 900;
+    line-height: 1.25;
+    color: #0d2a50;
+    background: #e4eef8;
+    border-left: 8px solid #1a4070;
+    border-radius: 4px;
+    padding: 14px 20px;
+    margin-bottom: 24px;
+    letter-spacing: -0.01em;
+  }
+  .era-heading .era-sub {
+    display: block;
+    font-size: 1.05rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    color: #2060a0;
-    border-bottom: 2px solid #c8d8ea;
-    padding-bottom: 8px;
-    margin-bottom: 20px;
+    color: #2a5a8a;
+    margin-top: 4px;
   }
 
   .card-grid {
@@ -960,7 +969,14 @@ sections.forEach(sec => {
 
   const heading = document.createElement('div');
   heading.className = 'era-heading';
-  heading.textContent = sec.label;
+  const [mainLabel, subLabel] = sec.label.split(' — ');
+  heading.textContent = mainLabel;
+  if (subLabel) {
+    const sub = document.createElement('span');
+    sub.className = 'era-sub';
+    sub.textContent = subLabel;
+    heading.appendChild(sub);
+  }
   section.appendChild(heading);
 
   const cardGrid = document.createElement('div');
